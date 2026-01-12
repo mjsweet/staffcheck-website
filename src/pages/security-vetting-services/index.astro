@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const clearanceLevels = [
+  {
+    name: 'Baseline',
+    slug: 'baseline-clearance',
+    access: 'PROTECTED',
+    description: 'Entry-level security clearance for access to PROTECTED information and resources.',
+    features: [
+      'Access to PROTECTED classified information',
+      'Required for many government contractor roles',
+      'Foundation for higher clearance levels',
+      'Includes identity verification and background checks'
+    ]
+  },
+  {
+    name: 'Negative Vetting Level 1 (NV1)',
+    slug: 'nv1-clearance',
+    access: 'SECRET',
+    description: 'Mid-level clearance for personnel requiring ongoing access to SECRET information.',
+    features: [
+      'Access to SECRET classified information',
+      'Required for sensitive government positions',
+      'More detailed background investigation',
+      'Assessment of foreign connections and travel'
+    ]
+  },
+  {
+    name: 'Negative Vetting Level 2 (NV2)',
+    slug: 'nv2-clearance',
+    access: 'TOP SECRET',
+    description: 'High-level clearance for access to TOP SECRET information and resources.',
+    features: [
+      'Access to TOP SECRET classified information',
+      'Required for senior government and defence roles',
+      'Comprehensive background investigation',
+      'Regular review and re-evaluation requirements'
+    ]
+  },
+  {
+    name: 'Positive Vetting (PV)',
+    slug: 'positive-vetting',
+    access: 'TOP SECRET (Codeword)',
+    description: 'Highest level of clearance for access to TOP SECRET codeword information.',
+    features: [
+      'Access to TOP SECRET codeword information',
+      'Required for most sensitive national security roles',
+      'Most thorough vetting process',
+      'Includes comprehensive interviews and assessments'
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title="Security Vetting Services | Baseline to Positive Vetting | Staff Check"
+  description="Government-endorsed security vetting services from Baseline through NV1, NV2 to Positive Vetting clearances. AGSVA panel provider serving Commonwealth departments."
+  schemaType="service"
+  serviceName="Security Vetting Services"
+  serviceDescription="Comprehensive security vetting services including Baseline, NV1, NV2 and Positive Vetting clearances"
+>
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700 text-white py-16 md:py-24">
+    <div class="container-wide">
+      <div class="max-w-3xl">
+        <span class="inline-block px-3 py-1 bg-white/10 text-sm font-medium rounded-full mb-4">
+          AGSVA Panel Provider
+        </span>
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          Security Vetting Services
+        </h1>
+        <p class="text-xl text-gray-200 mb-8">
+          Staff Check delivers all levels of security clearance processing for Commonwealth and State Government departments, defence contractors, and critical infrastructure operators.
+        </p>
+        <a href="/contact-us" class="btn-primary bg-white text-primary-700 hover:bg-gray-100">
+          Request a Quote
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="section bg-white">
+    <div class="container-wide">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold mb-6">Comprehensive Security Clearance Services</h2>
+        <p class="text-lg text-gray-700 mb-6">
+          As one of only eight organisations on the AGSVA External Security Vetting Services Panel, Staff Check is authorised to provide security vetting services that meet Commonwealth Government standards.
+        </p>
+        <p class="text-lg text-gray-700 mb-6">
+          Our experienced team processes all levels of security clearances, from initial Baseline assessments through to the most comprehensive Positive Vetting evaluations. We also handle clearance upgrades and periodic re-evaluations.
+        </p>
+        <div class="bg-primary-50 p-6 rounded-xl">
+          <h3 class="font-bold mb-3">Our Security Vetting Services Include:</h3>
+          <ul class="grid md:grid-cols-2 gap-3">
+            <li class="flex items-center">
+              <svg class="w-5 h-5 text-primary-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Initial security clearances
+            </li>
+            <li class="flex items-center">
+              <svg class="w-5 h-5 text-primary-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Clearance upgrades
+            </li>
+            <li class="flex items-center">
+              <svg class="w-5 h-5 text-primary-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Re-evaluations
+            </li>
+            <li class="flex items-center">
+              <svg class="w-5 h-5 text-primary-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Security briefings
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clearance Levels -->
+  <section class="section bg-gray-50">
+    <div class="container-wide">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Security Clearance Levels</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Australian Government security clearances are tiered based on the sensitivity of information accessed.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        {clearanceLevels.map((level) => (
+          <a href={`/security-vetting-services/${level.slug}`} class="group bg-white rounded-xl shadow-sm hover:shadow-lg transition-all p-8 border border-gray-100">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h3 class="text-xl font-bold group-hover:text-primary-600 transition-colors">{level.name}</h3>
+                <span class="inline-block px-2 py-1 bg-primary-100 text-primary-700 text-sm font-medium rounded mt-2">
+                  {level.access}
+                </span>
+              </div>
+              <svg class="w-6 h-6 text-gray-400 group-hover:text-primary-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+            <p class="text-gray-600 mb-4">{level.description}</p>
+            <ul class="space-y-2">
+              {level.features.map((feature) => (
+                <li class="flex items-start text-sm text-gray-600">
+                  <svg class="w-4 h-4 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Who Needs Clearances -->
+  <section class="section bg-white">
+    <div class="container-wide">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl font-bold mb-6">Who Requires Security Clearances?</h2>
+          <p class="text-lg text-gray-700 mb-6">
+            Security clearances are required by personnel who need access to classified information or secure facilities as part of their work.
+          </p>
+          <ul class="space-y-4">
+            <li class="flex items-start">
+              <div class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold">Commonwealth Government Employees</h3>
+                <p class="text-gray-600">Staff in departments handling classified information including Defence, Home Affairs, DFAT, AGD, and ATO.</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold">Defence Contractors</h3>
+                <p class="text-gray-600">Organisations in the Defence Industry Security Program (DISP) requiring cleared personnel for classified contracts.</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold">Critical Infrastructure Operators</h3>
+                <p class="text-gray-600">Personnel in energy, telecommunications, transport, and other critical infrastructure sectors.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <img
+            src="/images/security-interview-4.jpg"
+            alt="Security clearance interview process"
+            class="rounded-2xl shadow-lg"
+            width="600"
+            height="400"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Staff Check -->
+  <section class="section bg-primary-50">
+    <div class="container-wide">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Why Choose Staff Check?</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+          <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">AGSVA Panel Provider</h3>
+          <p class="text-gray-600">One of only 8 companies nationally on the AGSVA External Security Vetting Services Panel.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+          <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">20+ Years Experience</h3>
+          <p class="text-gray-600">Established in 2004 with proven track record serving government and defence clients.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+          <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Canberra Based</h3>
+          <p class="text-gray-600">Located in Fyshwick, ACT with direct access to Commonwealth Government departments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section bg-primary-900 text-white">
+    <div class="container-wide text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">
+        Need Security Clearances for Your Team?
+      </h2>
+      <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+        Contact Staff Check to discuss your security vetting requirements. Our team is ready to assist with all clearance levels.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/contact-us" class="btn-primary bg-white text-primary-700 hover:bg-gray-100">
+          Request a Quote
+        </a>
+        <a href="tel:0262851661" class="btn-secondary border-white text-white hover:bg-white/10">
+          (02) 6285 1661
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
